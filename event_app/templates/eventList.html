@@ -1,0 +1,82 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>A Fancy Table</h1>
+
+<form action="" method="GET">
+  <select id="country" name="event_type">
+    <option>All</option>
+    <option value="Conference">Conference</option>
+    <option value="Concert">Concert</option>
+    <option value="Wedding">Wedding</option>
+  </select>
+  <button type="submit">Submit</button>
+</form>
+
+<a href="{% url 'eventAddPage' %}" class="btn btn-success">Add Event</a>
+<table>
+  <tr>
+    <th>event_title</th>
+    <th>event_description</th>
+    <th>event_date</th>
+    <th>event_type</th>
+    <th>Action</th>
+  </tr>
+
+ 
+ {% for i in ev_data %}
+    <tr>
+        <td>{{i.event_title}}</td>
+        <td>{{i.event_description}}</td>
+        <td>{{i.event_date}}</td>
+        <td>{{i.event_type}}</td>
+        <td>
+            <a href="{% url 'eventUpdate' i.id %}" class="btn btn-success">Edit</a>
+            <a href="{% url 'eventDelete' i.id %}" class="btn btn-danger">Delete</a>
+
+        </td>
+    </tr>
+ {% endfor %}
+    
+
+</table>
+
+</body>
+</html>
+
+
+
+    
+{% endblock body %}
+    

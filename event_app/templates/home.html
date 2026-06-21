@@ -1,0 +1,22 @@
+{% extends 'master/base.html' %}
+
+
+{% block body %}
+    <h1>Home page</h1>
+  <form method="GET">
+    <input class="form-control me-2" type="search" name="data" placeholder="Search" aria-label="Search">
+    <button class="btn btn-outline-success" type="submit">Search</button>
+  </form>
+    
+    {% for i in ev_data %}
+        <div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">{{i.event_title}}</h5>
+    <h5 class="card-title">{{i.event_description}}</h5>
+    <a href="{% url 'homeView' i.id %}" class="btn btn-primary">Details</a>
+  </div>
+</div>
+    {% endfor %}
+        
+{% endblock body %}
+    

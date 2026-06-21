@@ -1,0 +1,17 @@
+{% extends 'master/base.html' %}
+
+
+{% block body %}
+       
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">{{data.event_title}}</h5>
+    <h5 class="card-title">{{data.event_type}}</h5>
+    <h5 class="card-title">{{data.event_description}}</h5>
+    <h5 class="card-title">{{data.event_date}}</h5>
+    <h5 class="card-title">{{data.status}}</h5>
+    <h5 class="card-title">{{data.location}}</h5>
+  </div>
+</div> 
+{% endblock body %}
+    
